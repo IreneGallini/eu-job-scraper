@@ -78,6 +78,17 @@ ROLE_KEYWORDS = (
     "applied ai", "generative ai", "genai", "ai/ml", "applied scientist",
 )
 
+# Pure data-entry titles are hidden (role_match=False)...
+DATA_ENTRY_KEYWORDS = (
+    "data entry", "data-entry", "inserimento dati", "back office", "back-office",
+    "backoffice", "saisie de données", "datenerfassung", "dateneingabe",
+)
+# ...unless the ad mentions one of these (whole words).
+DATA_ENTRY_TECH_KEYWORDS = (
+    "sql", "python", "power bi", "powerbi", "etl", "machine learning",
+    "automation", "automazione", "automatisation", "automatisierung",
+)
+
 # Bonus-interest roles (computational chemistry / drug discovery / pharma
 # data); a title matching one of these also passes the role filter.
 CHEM_BIO_KEYWORDS = (

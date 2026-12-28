@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import requests
 from requests.adapters import HTTPAdapter
@@ -41,12 +41,23 @@ class Posting:
     duration_months: str = ""
     start_hint: str = ""
     summer_fit: str = "unknown"
-    degree_req: str = "unknown"
+    degree_req: str = "unknown"  # phd / masters / any / unknown
+    # What this ad's own text says; degree_req may also use other ads for the
+    # same company and role (enrich.reconcile_degrees).
+    degree_parsed: str = "unknown"
+    degree_evidence: str = ""  # the short phrase behind degree_req
+    posting_language: str = "unknown"  # en / it / other / unknown
+    language_required: list[str] = field(default_factory=list)  # besides English and Italian
+    sponsorship: str = "unknown"  # US only: offered / not_offered / citizens_only / unknown
+    region: str = "EU"  # EU / US
+    eligible: str = "check"  # yes / check / no (eligibility.py)
+    ineligible_reasons: list[str] = field(default_factory=list)
+    enrich_version: int = 0  # enrich.ENRICH_VERSION that parsed this row
     # True once the description was fetched (or the source has none to
     # fetch); failed fetches are retried on later runs.
     described: bool = False
     # In-memory only (never written to the CSV): used by enrich.py to parse
-    # duration/start/degree requirements, then discarded.
+    # duration/start/degree/language, then discarded.
     description: str = ""
 
 

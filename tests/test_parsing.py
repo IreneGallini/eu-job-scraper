@@ -99,10 +99,10 @@ def test_parse_duration(text, months):
     ("Fecha de ingreso: febrero 2027", "feb"),
     ("starting in May", "may"),
     ("start date may vary", ""),  # modal verb, not the month
-    ("inizio immediato", "sep"),  # ASAP -> reference month
+    ("inizio immediato", "asap"),
 ])
 def test_parse_start_hint(text, hint):
-    assert enrich.parse_start_hint(text, reference=TODAY) == hint
+    assert enrich.parse_start_hint(text) == hint
 
 
 @pytest.mark.parametrize("duration, start, fit", [

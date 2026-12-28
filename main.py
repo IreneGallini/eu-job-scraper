@@ -2,12 +2,14 @@ import json
 import os
 import sys
 import time
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
 import yaml
 
 import config
+import eligibility
 import enrich
 import filters
 from scrapers.simplify_github import SimplifyGitHubScraper
@@ -21,7 +23,7 @@ from scrapers.workable import WorkableScraper
 from scrapers.teamtailor import TeamtailorScraper
 from scrapers.amazon import AmazonScraper
 from scrapers.adzuna import AdzunaScraper
-from storage.csv_store import csv_needs_migration, load_all_postings, save_all_postings, today
+from storage.csv_store import load_all_postings, save_all_postings, today
 from storage.readme_table import write_postings_table
 from storage.site_data import write_site_data
 
@@ -106,17 +108,61 @@ def _scrape(scraper):
     return postings
 
 
-def _describe(p, scraper) -> None:
+def _describe(p, scraper) -> bool:
     """Fill p.description via the source's detail endpoint if the list
-    response didn't include it. Sets p.described only on success."""
+    response didn't include it. False if the fetch failed."""
     if p.description or scraper is None:
-        p.described = True
-        return
+        return True
     try:
         p.description = scraper.fetch_description(p)
-        p.described = True
+        return True
     except Exception as e:
         print(f"WARNING: description fetch failed for {p.link}: {e}", file=sys.stderr)
+        return False
+
+
+def needs_enrichment(p) -> bool:
+    """Never described, or parsed by an older version of enrich.py."""
+    return not p.described or p.enrich_version != enrich.ENRICH_VERSION
+
+
+def refresh(existing, p, run_date: str) -> None:
+    """Update a stored posting with what the source says now, keeping
+    first_seen and the parsed enrichment fields."""
+    # role_match comes from the title alone here; for a data-entry title it
+    # also depends on the text (enrich.py), so keep the stored answer.
+    if existing.role != p.role or not filters.is_data_entry(p.role):
+        existing.role_match = p.role_match
+    existing.role = p.role
+    existing.location, existing.city, existing.country = p.location, p.city, p.country
+    existing.summer_program = p.summer_program
+    existing.posted_date = p.posted_date or existing.posted_date
+    existing.last_seen = run_date
+    existing.description = p.description
+
+
+def enrich_postings(to_enrich: list, scraper_for_link: dict) -> None:
+    """Describe and parse postings. Only ones that need a detail fetch are
+    capped (so a flaky source or a new ENRICH_VERSION can't trigger thousands
+    of requests in one run); the rest keep needs_enrichment() true and are
+    picked up by later runs."""
+    have_text = [p for p in to_enrich if p.description]
+    need_fetch = [p for p in to_enrich if not p.description]
+    batch = have_text + need_fetch[:_MAX_DESCRIPTION_FETCHES]
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        fetched = list(pool.map(lambda p: _describe(p, scraper_for_link.get(p.link)), batch))
+    for p, ok in zip(batch, fetched):
+        if ok:
+            p.described = True
+            enrich.enrich(p)
+        elif not p.described:
+            # New posting without its text: parse the title for now, retry
+            # next run. (Already described rows keep their earlier values.)
+            enrich.enrich(p)
+    print(
+        f"Enriched {sum(fetched)} posting(s) ({len(batch) - sum(fetched)} description "
+        f"fetch(es) failed, {len(to_enrich) - len(batch)} left for later runs)."
+    )
 
 
 def drop_cross_source_duplicates(eligible: list, stored: dict) -> list:
@@ -225,52 +271,33 @@ def main() -> None:
         f"({sum(p.role_match for p in eligible)} in target roles)."
     )
 
-    migrating = csv_needs_migration(config.CSV_PATH)
     stored = {p.link: p for p in load_all_postings(config.CSV_PATH)}
     eligible = drop_cross_source_duplicates(eligible, stored)
     run_date = today()
-    new_postings = []
-    to_enrich = []
+    new_count = 0
+    to_enrich = []  # new postings first, then retries and outdated rows
+    outdated = []
     for p in eligible:
         existing = stored.get(p.link)
         if existing is None:
-            p.first_seen = run_date
-            p.last_seen = run_date
+            p.first_seen = p.last_seen = run_date
             stored[p.link] = p
-            new_postings.append(p)
+            new_count += 1
             to_enrich.append(p)
             continue
-        # Refresh what the source may have changed (or what an older parser
-        # got wrong), keep first_seen and the parsed enrichment fields.
-        existing.role = p.role
-        existing.location, existing.city, existing.country = p.location, p.city, p.country
-        existing.role_match = p.role_match
-        existing.summer_program = p.summer_program
-        existing.posted_date = p.posted_date or existing.posted_date
-        existing.last_seen = run_date
-        if migrating or not existing.described:
-            # Rows written before enrichment existed, or whose description
-            # fetch failed last time, get (re)parsed.
-            existing.description = p.description
-            to_enrich.append(existing)
-
-    print(f"{len(new_postings)} new posting(s) since last run.")
-
-    # New postings first, then retries. Only postings that need a detail
-    # fetch are capped (so a flaky source can't make every run re-fetch
-    # hundreds of descriptions); ones whose source already gave the text,
-    # like Adzuna's snippets, are just parsed.
-    have_text = [p for p in to_enrich if p.description]
-    need_fetch = [p for p in to_enrich if not p.description]
-    to_enrich = have_text + need_fetch[:_MAX_DESCRIPTION_FETCHES]
-    with ThreadPoolExecutor(max_workers=8) as pool:
-        list(pool.map(lambda p: _describe(p, scraper_for_link.get(p.link)), to_enrich))
-    for p in to_enrich:
-        enrich.enrich(p)
-    failed = sum(not p.described for p in to_enrich)
-    print(f"Enriched {len(to_enrich)} posting(s) ({failed} description fetch(es) failed, will retry).")
+        refresh(existing, p, run_date)
+        if needs_enrichment(existing):
+            outdated.append(existing)
+    print(f"{new_count} new posting(s) since last run.")
+    enrich_postings(to_enrich + outdated, scraper_for_link)
 
     all_stored = list(stored.values())
+    enrich.reconcile_degrees(all_stored)
+    for p in all_stored:
+        eligibility.assess(p)
+    print("Target roles: " + ", ".join(
+        f"{n} {value}" for value, n in Counter(p.eligible for p in all_stored if p.role_match).items()
+    ))
     save_all_postings(config.CSV_PATH, all_stored)
     write_postings_table(config.README_PATH, all_stored)
     write_site_data(config.DOCS_DIR, all_stored, config.OUTREACH_YAML_PATH)
