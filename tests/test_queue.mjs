@@ -72,6 +72,15 @@ test("a pick becomes one queued row, however often it is sent", async () => {
   assert.equal(a.queue.stateOf(posting()), "queued");
 });
 
+test("date_added is when the job was posted, not when it was picked", async () => {
+  const sheet = fakeSheet();
+  const { queue } = device(sheet);
+  queue.add(posting(1, { posted_date: "2026-11-27", first_seen: "2026-11-28" }));
+  queue.add(posting(2, { posted_date: "", first_seen: "2026-11-30" }));
+  await queue.flush();
+  assert.deepEqual(sheet.rows().map((r) => r.date_added), ["2026-11-27", "2026-11-30"]);
+});
+
 test("offline picks survive a reload and send later", async () => {
   const sheet = fakeSheet();
   const a = device(sheet, async () => { throw new Error("offline"); });

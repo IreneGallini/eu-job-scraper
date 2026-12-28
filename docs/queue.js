@@ -54,7 +54,9 @@ class EuQueue {
         role: p.role,
         location: p.location || p.country || "Europe",
         apply_url: p.apply_url,
-        date_added: new Date().toISOString().slice(0, 10),
+        // When the job was posted, not when it was picked: the queue is
+        // processed by this date.
+        date_added: (p.posted_date || p.first_seen || new Date().toISOString()).slice(0, 10),
         notes: [
           adzuna ? "[Adzuna ad: open the employer's own application page and apply there]" : "",
           (p.check || []).length ? `[check: ${p.check.join(", ")}]` : "",
