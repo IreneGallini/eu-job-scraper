@@ -272,3 +272,10 @@ input[type="search"] { cursor: text; flex: 1 1 220px; min-width: 0; }
   .actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; }
   .tabs button { padding: 8px 8px 10px; }
 }
+
+.queue-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; font-size: 13px; }
+.queue-bar [hidden] { display: none; }
+dialog { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); width: min(420px, calc(100vw - 32px)); }
+dialog h2 { font-size: 17px; margin: 0; }
+dialog label { display: block; font-size: 13px; margin-bottom: 10px; }
+dialog input { display: block; width: 100%; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; margin-top: 4px; }

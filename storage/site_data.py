@@ -11,7 +11,9 @@ from datetime import datetime, timezone
 
 import yaml
 
+import eligibility
 import filters
+import queue_ids
 import ranking
 from scrapers.base import Posting
 
@@ -38,6 +40,8 @@ def write_site_data(docs_dir: str, postings: list[Posting], outreach_yaml_path: 
 def _posting_json(p: Posting, active: bool) -> dict:
     return {
         "link": p.link,
+        "queue_id": queue_ids.queue_id(p.link),
+        "apply_url": queue_ids.clean_url(p.link),
         "company": p.company,
         "role": p.role,
         "location": p.location,
@@ -58,6 +62,9 @@ def _posting_json(p: Posting, active: bool) -> dict:
         "duration_months": p.duration_months,
         "start_hint": p.start_hint,
         "degree_req": p.degree_req,
+        "eligible": p.eligible,
+        "ineligible_reasons": p.ineligible_reasons,
+        "check": eligibility.unclear(p),
         "score": ranking.score(p),
     }
 

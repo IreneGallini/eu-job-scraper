@@ -36,8 +36,9 @@
           <option value="date">Newest posted</option>
         </select>
         <select id="i-role" aria-label="Role">
-          <option value="">All roles</option>
-          <option value="match">Target roles only</option>
+          <option value="fit">Target roles that fit</option>
+          <option value="match">Target roles, incl. ruled out</option>
+          <option value="all">All roles</option>
         </select>
         <select id="i-country" aria-label="Country"><option value="">All countries</option></select>
       </div>
@@ -51,7 +52,13 @@
     </section>
 
     <section id="tab-todo" class="tab-panel" hidden>
-      <p class="hint">Your shortlist — postings you marked <em>To apply</em>. Mark them Applied once you've sent the application.</p>
+      <p class="hint">Your picks. Each one goes to the <em>EU queue</em> tab, where the agent takes over. Moving one out of here takes it off the queue, unless the agent has already started it.</p>
+      <div class="queue-bar">
+        <span id="queue-text" role="status"></span>
+        <button type="button" class="ghost" id="queue-send" hidden></button>
+        <button type="button" class="ghost" id="queue-retry" hidden>Retry now</button>
+        <button type="button" class="ghost" id="queue-connect">Connect</button>
+      </div>
       <ol class="list" id="todo-list"></ol>
     </section>
 
@@ -101,6 +108,20 @@
     <button type="button" id="toast-undo">Undo</button>
   </div>
 
+  <dialog id="queue-dialog">
+    <form id="queue-form">
+      <h2>Connect to the EU queue</h2>
+      <p class="hint">From the Apps Script set up in the Sheet. Saved in this browser only, and left out of Export.</p>
+      <label>Web app URL <input type="url" id="queue-url" required></label>
+      <label>Key <input type="password" id="queue-key" required autocomplete="off"></label>
+      <p class="hint" id="queue-dialog-error" role="alert"></p>
+      <div class="queue-bar">
+        <button type="submit" class="ghost">Connect</button>
+        <button type="button" class="ghost" id="queue-cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
   <template id="posting-tpl">
     <li class="card">
       <div class="score" title="Recommendation score"></div>
@@ -117,6 +138,7 @@
     </li>
   </template>
 
+  <script src="queue.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

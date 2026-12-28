@@ -16,7 +16,7 @@ DOCS_DIR = os.getenv("DOCS_DIR", "docs")
 
 # GitHub Pages site (docs/) with the Inbox / All / Outreach tabs; linked from
 # the README.
-SITE_URL = os.getenv("SITE_URL", "https://irenegallini.github.io/job-recommendation-system/")
+SITE_URL = os.getenv("SITE_URL", "https://irenegallini.github.io/eu-job-scraper/")
 
 # Start of the recruiting cycle being tracked. Postings posted before this
 # date (still listed, but left over from earlier cycles) stay in the CSV for

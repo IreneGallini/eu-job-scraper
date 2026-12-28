@@ -12,6 +12,7 @@ import config
 import eligibility
 import enrich
 import filters
+from queue_ids import posting_key
 from scrapers.simplify_github import SimplifyGitHubScraper
 from scrapers.greenhouse import GreenhouseScraper
 from scrapers.lever import LeverScraper
@@ -133,12 +134,28 @@ def refresh(existing, p, run_date: str) -> None:
     # also depends on the text (enrich.py), so keep the stored answer.
     if existing.role != p.role or not filters.is_data_entry(p.role):
         existing.role_match = p.role_match
+    existing.link = p.link
     existing.role = p.role
     existing.location, existing.city, existing.country = p.location, p.city, p.country
     existing.summer_program = p.summer_program
     existing.posted_date = p.posted_date or existing.posted_date
     existing.last_seen = run_date
     existing.description = p.description
+
+
+def merge_stored(postings: list) -> dict:
+    """Stored rows by posting_key. An ad saved under both Adzuna link forms
+    becomes one row: the most recently seen one, with the earliest first_seen."""
+    merged = {}
+    for p in postings:
+        key = posting_key(p.link)
+        other = merged.get(key)
+        if other is not None:
+            first_seen = min(p.first_seen, other.first_seen)
+            p = max(other, p, key=lambda row: row.last_seen)
+            p.first_seen = first_seen
+        merged[key] = p
+    return merged
 
 
 def enrich_postings(to_enrich: list, scraper_for_link: dict) -> None:
@@ -264,24 +281,24 @@ def main() -> None:
 
     print(f"Found {len(all_postings)} total postings across all sources.")
 
-    eligible = list({p.link: p for p in filters.filter_and_tag(all_postings)}.values())
+    eligible = list({posting_key(p.link): p for p in filters.filter_and_tag(all_postings)}.values())
     apply_watchlist_metadata(eligible, companies)
     print(
         f"{len(eligible)} internship(s) in eligible locations "
         f"({sum(p.role_match for p in eligible)} in target roles)."
     )
 
-    stored = {p.link: p for p in load_all_postings(config.CSV_PATH)}
+    stored = merge_stored(load_all_postings(config.CSV_PATH))
     eligible = drop_cross_source_duplicates(eligible, stored)
     run_date = today()
     new_count = 0
     to_enrich = []  # new postings first, then retries and outdated rows
     outdated = []
     for p in eligible:
-        existing = stored.get(p.link)
+        existing = stored.get(posting_key(p.link))
         if existing is None:
             p.first_seen = p.last_seen = run_date
-            stored[p.link] = p
+            stored[posting_key(p.link)] = p
             new_count += 1
             to_enrich.append(p)
             continue

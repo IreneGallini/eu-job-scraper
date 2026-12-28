@@ -8,6 +8,20 @@ posting is always kept either way.
 from scrapers.base import Posting
 
 
+def unclear(p: Posting) -> list[str]:
+    """What the ad leaves open, for the user or the agent to check."""
+    checks = []
+    if p.degree_req == "unknown":
+        checks.append("degree")
+    if p.posting_language == "unknown":
+        checks.append("language")
+    if p.start_hint == "asap":
+        checks.append("start date")
+    if p.region == "US" and p.sponsorship == "unknown":
+        checks.append("US sponsorship")
+    return checks
+
+
 def assess(p: Posting) -> None:
     reasons = []
     if p.degree_req in ("masters", "phd"):
@@ -23,11 +37,5 @@ def assess(p: Posting) -> None:
         elif p.sponsorship == "not_offered":
             reasons.append("no US visa sponsorship")
 
-    unclear = (
-        p.degree_req == "unknown"
-        or p.posting_language == "unknown"
-        or p.start_hint == "asap"
-        or (p.region == "US" and p.sponsorship == "unknown")
-    )
     p.ineligible_reasons = reasons
-    p.eligible = "no" if reasons else "check" if unclear else "yes"
+    p.eligible = "no" if reasons else "check" if unclear(p) else "yes"

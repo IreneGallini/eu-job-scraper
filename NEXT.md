@@ -9,6 +9,8 @@
 - Outreach tab + `outreach.yaml`
 
 ## Still to do
+- EU queue: set up the Apps Script (`apps_script/README.md`) and turn GitHub Pages back on
+- internship-agent: read `EU queue`, follow Adzuna ads to the employer's application page, EU work authorization answers
 - Outreach plan (written doc)
 - Add named contacts to `outreach.yaml` as you find them
 - More companies: Bending Spoons, Reply, Stellantis, Intesa Sanpaolo, Pirelli, Leonardo aren't on a supported ATS (or weren't found) — custom scrapers or manual checks
