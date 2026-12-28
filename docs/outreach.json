@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T21:41+00:00",
+ "generated_at": "2026-12-28T03:54+00:00",
  "contacts": [
   {
    "id": "satispay-tech-recruiter-talent-acquisition",
@@ -94,6 +94,11 @@
    "priority": "high",
    "open_postings": [
     {
+     "role": "Operations & Logistics Internship FCO2-Colleferro",
+     "link": "https://www.amazon.jobs/en/jobs/10589682/operations-logistics-internship-fco2-colleferro",
+     "role_match": false
+    },
+    {
      "role": "(Physical) Security Specialist Intern -  2027 Internship",
      "link": "https://www.amazon.jobs/en/jobs/10573018/physical-security-specialist-intern-2027-internship",
      "role_match": false
@@ -112,11 +117,6 @@
      "role": "Process Improvement Specialist Intern - 2027  ",
      "link": "https://www.amazon.jobs/en/jobs/10558364/process-improvement-specialist-intern-2027",
      "role_match": false
-    },
-    {
-     "role": "2027 Applied Scientist Internship – PhD, Amazon University Talent Acquisition",
-     "link": "https://www.amazon.jobs/en/jobs/10587678/2027-applied-scientist-internship-phd-amazon-university-talent-acquisition",
-     "role_match": true
     }
    ],
    "open_postings_total": 143
