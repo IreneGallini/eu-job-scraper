@@ -8,20 +8,14 @@ FIELDNAMES = [
     "country", "city", "category", "priority", "ats", "first_seen",
     "posted_date", "last_seen", "role_match", "summer_program",
     "duration_months", "start_hint", "summer_fit", "degree_req", "described",
+    "degree_parsed", "degree_evidence", "posting_language", "language_required",
+    "sponsorship", "eligible", "ineligible_reasons", "enrich_version",
 ]
+_LIST_SEPARATOR = "; "
 
 
 def today() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%d")
-
-
-def csv_needs_migration(csv_path: str) -> bool:
-    """True if the CSV exists but was written with an older header."""
-    if not os.path.exists(csv_path):
-        return False
-    with open(csv_path, newline="", encoding="utf-8") as f:
-        header = next(csv.reader(f), [])
-    return header != FIELDNAMES
 
 
 def load_all_postings(csv_path: str) -> list[Posting]:
@@ -57,7 +51,20 @@ def _row_to_posting(row: dict) -> Posting:
         summer_fit=row.get("summer_fit") or "unknown",
         degree_req=row.get("degree_req") or "unknown",
         described=_parse_bool(row.get("described"), default=False),
+        # Rows from before degree_parsed existed only have degree_req.
+        degree_parsed=row.get("degree_parsed") or row.get("degree_req") or "unknown",
+        degree_evidence=row.get("degree_evidence") or "",
+        posting_language=row.get("posting_language") or "unknown",
+        language_required=_parse_list(row.get("language_required")),
+        sponsorship=row.get("sponsorship") or "unknown",
+        eligible=row.get("eligible") or "check",
+        ineligible_reasons=_parse_list(row.get("ineligible_reasons")),
+        enrich_version=int(row.get("enrich_version") or 0),
     )
+
+
+def _parse_list(value: str | None) -> list[str]:
+    return value.split(_LIST_SEPARATOR) if value else []
 
 
 def _parse_bool(value: str | None, default: bool) -> bool:
@@ -96,4 +103,12 @@ def save_all_postings(csv_path: str, postings: list[Posting]) -> None:
                 "summer_fit": p.summer_fit,
                 "degree_req": p.degree_req,
                 "described": str(p.described).lower(),
+                "degree_parsed": p.degree_parsed,
+                "degree_evidence": p.degree_evidence,
+                "posting_language": p.posting_language,
+                "language_required": _LIST_SEPARATOR.join(p.language_required),
+                "sponsorship": p.sponsorship,
+                "eligible": p.eligible,
+                "ineligible_reasons": _LIST_SEPARATOR.join(p.ineligible_reasons),
+                "enrich_version": p.enrich_version,
             })

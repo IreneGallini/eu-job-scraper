@@ -339,6 +339,17 @@ def matches_target_role(title: str) -> bool:
     return _matches_any(lowered, config.ROLE_KEYWORDS) or is_chem_bio(title)
 
 
+def is_data_entry(title: str) -> bool:
+    return _matches_any(title.lower(), config.DATA_ENTRY_KEYWORDS)
+
+
+def is_pure_data_entry(title: str, text: str) -> bool:
+    """A data-entry title whose ad mentions no technical tool."""
+    return is_data_entry(title) and not _contains_word(
+        f"{title}\n{text}".lower(), config.DATA_ENTRY_TECH_KEYWORDS
+    )
+
+
 def is_chem_bio(title: str) -> bool:
     return _matches_any(title.lower(), config.CHEM_BIO_KEYWORDS)
 
@@ -398,11 +409,23 @@ def same_company(a: str, b: str) -> bool:
     return a == b or a.startswith(b + " ") or b.startswith(a + " ")
 
 
+# "(m/w/d)", "(H/F)", "(f/m/x)"... gender tags in titles.
+_GENDER_TAG_RE = re.compile(r"[(\[]?\b[mfwhdx](?:\s*[/|*]\s*[mfwhdxn])+\b[)\]]?|\(all genders?\)", re.IGNORECASE)
+
+
+def _title_words(title: str) -> str:
+    return " ".join(re.sub(r"[^\w\s]", " ", title.lower()).split())
+
+
+def normalize_role(title: str) -> str:
+    """Lowercased title without punctuation or gender tags."""
+    return _title_words(_GENDER_TAG_RE.sub(" ", title))
+
+
 def dedup_key(p: Posting) -> tuple[str, str, str]:
     """Identifies the same job listed by two sources (an ATS and Adzuna),
     whose links differ. Call after filter_and_tag (needs p.city)."""
-    title = " ".join(re.sub(r"[^\w\s]", " ", p.role.lower()).split())
-    return (normalize_company(p.company), title, p.city.lower())
+    return (normalize_company(p.company), _title_words(p.role), p.city.lower())
 
 
 def _format_location(city: str, country: str, region: str) -> str:
