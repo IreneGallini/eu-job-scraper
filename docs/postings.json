@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T14:13+00:00",
+ "generated_at": "2026-12-29T22:57+00:00",
  "postings": [
   {
    "link": "https://mastercard.wd1.myworkdayjobs.com/en-US/CorporateCareers/job/Milan-Italy/Associate-Consultant-Intern--Summer-2027---Milan--Italy_R-287715-1",
@@ -102148,6 +102148,35 @@
    "check": [
     "language"
    ],
+   "score": 14
+  },
+  {
+   "link": "https://www.amazon.jobs/en/jobs/10623064/mechanical-engineer-intern-rivr",
+   "queue_id": "bc75ff77066f2f90",
+   "apply_url": "https://www.amazon.jobs/en/jobs/10623064/mechanical-engineer-intern-rivr",
+   "company": "Amazon",
+   "role": "Mechanical Engineer Intern, RIVR",
+   "location": "Zurich, Switzerland",
+   "city": "Zurich",
+   "country": "Switzerland",
+   "region": "europe",
+   "category": "big-tech",
+   "priority": "high",
+   "source": "Amazon",
+   "posted_date": "2026-12-10",
+   "first_seen": "2026-12-29",
+   "last_seen": "2026-12-29",
+   "active": true,
+   "role_match": false,
+   "chem_bio": false,
+   "summer_program": false,
+   "summer_fit": "unknown",
+   "duration_months": "",
+   "start_hint": "",
+   "degree_req": "any",
+   "eligible": "yes",
+   "ineligible_reasons": [],
+   "check": [],
    "score": 14
   },
   {
