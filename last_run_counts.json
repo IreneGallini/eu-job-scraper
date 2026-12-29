@@ -1,6 +1,6 @@
 {
   "ANYbotics": 26,
-  "Adzuna": 1257,
+  "Adzuna": 1249,
   "Airbnb": 198,
   "Alan": 119,
   "Amazon": 166,
@@ -9,10 +9,11 @@
   "BearingPoint": 100,
   "Biogen": 0,
   "BlockTech": 15,
-  "Bosch": 3859,
+  "Bosch": 3862,
   "Buddyfit": 3,
   "Celonis": 254,
-  "Databricks": 701,
+  "Cisco": 200,
+  "Databricks": 700,
   "Datadog": 374,
   "Deliveroo": 179,
   "Devoteam": 1015,
@@ -37,6 +38,6 @@
   "Scalapay": 8,
   "Shift Technology": 16,
   "Sia Partners": 517,
-  "SimplifyGitHubScraper": 1313,
-  "Stripe": 721
+  "SimplifyGitHubScraper": 1308,
+  "Stripe": 720
 }
