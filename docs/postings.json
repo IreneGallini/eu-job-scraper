@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T01:24+00:00",
+ "generated_at": "2026-12-29T14:13+00:00",
  "postings": [
   {
    "link": "https://mastercard.wd1.myworkdayjobs.com/en-US/CorporateCareers/job/Milan-Italy/Associate-Consultant-Intern--Summer-2027---Milan--Italy_R-287715-1",
@@ -34161,6 +34161,39 @@
     "degree"
    ],
    "score": 21
+  },
+  {
+   "link": "https://jobs.smartrecruiters.com/BoschGroup/744000169206559",
+   "queue_id": "6a0b3cbd9d84630d",
+   "apply_url": "https://jobs.smartrecruiters.com/BoschGroup/744000169206559",
+   "company": "Bosch",
+   "role": "Junior Controller Internship",
+   "location": "Milan, Italy",
+   "city": "Milan",
+   "country": "Italy",
+   "region": "milan",
+   "category": "big-tech",
+   "priority": "normal",
+   "source": "SmartRecruiters",
+   "posted_date": "2026-12-29",
+   "first_seen": "2026-12-29",
+   "last_seen": "2026-12-29",
+   "active": true,
+   "role_match": false,
+   "chem_bio": false,
+   "summer_program": false,
+   "summer_fit": "no",
+   "duration_months": "6",
+   "start_hint": "",
+   "degree_req": "unknown",
+   "eligible": "no",
+   "ineligible_reasons": [
+    "dates don't fit the summer"
+   ],
+   "check": [
+    "degree"
+   ],
+   "score": 20
   },
   {
    "link": "https://jobs.smartrecruiters.com/BoschGroup/744000164291879",
@@ -103420,6 +103453,38 @@
    "ineligible_reasons": [],
    "check": [],
    "score": 11
+  },
+  {
+   "link": "https://spgi.wd5.myworkdayjobs.com/en-US/SPGI_Careers/job/US---TX---HOUSTON/XMLNAME-2027-Summer-Intern---Upstream--IMPACT-_333563-1?utm_source=Simplify&ref=Simplify",
+   "queue_id": "91712990b5e05bae",
+   "apply_url": "https://spgi.wd5.myworkdayjobs.com/en-US/SPGI_Careers/job/US---TX---HOUSTON/XMLNAME-2027-Summer-Intern---Upstream--IMPACT-_333563-1",
+   "company": "S&P Global",
+   "role": "Upstream Intern - Impact",
+   "location": "Spain",
+   "city": "",
+   "country": "Spain",
+   "region": "europe",
+   "category": "unknown",
+   "priority": "normal",
+   "source": "SimplifyJobs",
+   "posted_date": "",
+   "first_seen": "2026-12-29",
+   "last_seen": "2026-12-29",
+   "active": true,
+   "role_match": false,
+   "chem_bio": false,
+   "summer_program": false,
+   "summer_fit": "unknown",
+   "duration_months": "",
+   "start_hint": "",
+   "degree_req": "unknown",
+   "eligible": "check",
+   "ineligible_reasons": [],
+   "check": [
+    "degree",
+    "language"
+   ],
+   "score": 10
   },
   {
    "link": "https://www.adzuna.fr/details/6023442665",
