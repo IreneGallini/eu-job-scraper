@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T13:24+00:00",
+ "generated_at": "2026-12-30T23:05+00:00",
  "postings": [
   {
    "link": "https://mastercard.wd1.myworkdayjobs.com/en-US/CorporateCareers/job/Milan-Italy/Associate-Consultant-Intern--Summer-2027---Milan--Italy_R-287715-1",
@@ -418321,6 +418321,39 @@
    ],
    "check": [],
    "score": -34
+  },
+  {
+   "link": "https://jobs.smartrecruiters.com/Devoteam/744000169402404",
+   "queue_id": "ca90f4e9583b7c53",
+   "apply_url": "https://jobs.smartrecruiters.com/Devoteam/744000169402404",
+   "company": "Devoteam",
+   "role": "Stage - Talent acquisition Specialist (H/F)",
+   "location": "Levallois-Perret, France",
+   "city": "Levallois-Perret",
+   "country": "France",
+   "region": "europe",
+   "category": "consulting",
+   "priority": "normal",
+   "source": "SmartRecruiters",
+   "posted_date": "2026-12-30",
+   "first_seen": "2026-12-30",
+   "last_seen": "2026-12-30",
+   "active": true,
+   "role_match": false,
+   "chem_bio": false,
+   "summer_program": false,
+   "summer_fit": "no",
+   "duration_months": "6",
+   "start_hint": "",
+   "degree_req": "masters",
+   "eligible": "no",
+   "ineligible_reasons": [
+    "degree: masters",
+    "posting not in English or Italian",
+    "dates don't fit the summer"
+   ],
+   "check": [],
+   "score": -35
   },
   {
    "link": "https://philips.wd3.myworkdayjobs.com/en-US/jobs-and-careers/job/Eindhoven/Internship--Sports-Analytics-from-3D-Video--Master-_595824",
