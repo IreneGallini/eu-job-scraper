@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T04:07+00:00",
+ "generated_at": "2026-12-30T13:24+00:00",
  "postings": [
   {
    "link": "https://mastercard.wd1.myworkdayjobs.com/en-US/CorporateCareers/job/Milan-Italy/Associate-Consultant-Intern--Summer-2027---Milan--Italy_R-287715-1",
@@ -342438,6 +342438,41 @@
     "language"
    ],
    "score": -19
+  },
+  {
+   "link": "https://jobs.smartrecruiters.com/BoschGroup/744000169393519",
+   "queue_id": "3aaa3dd92f90552d",
+   "apply_url": "https://jobs.smartrecruiters.com/BoschGroup/744000169393519",
+   "company": "Bosch",
+   "role": "Praktikum in der Logistikplanung",
+   "location": "Ludwigsburg, Germany",
+   "city": "Ludwigsburg",
+   "country": "Germany",
+   "region": "europe",
+   "category": "big-tech",
+   "priority": "normal",
+   "source": "SmartRecruiters",
+   "posted_date": "2026-12-30",
+   "first_seen": "2026-12-30",
+   "last_seen": "2026-12-30",
+   "active": true,
+   "role_match": false,
+   "chem_bio": false,
+   "summer_program": false,
+   "summer_fit": "no",
+   "duration_months": "6",
+   "start_hint": "",
+   "degree_req": "unknown",
+   "eligible": "no",
+   "ineligible_reasons": [
+    "posting not in English or Italian",
+    "requires German",
+    "dates don't fit the summer"
+   ],
+   "check": [
+    "degree"
+   ],
+   "score": -20
   },
   {
    "link": "https://www.adzuna.fr/details/6024600562",
