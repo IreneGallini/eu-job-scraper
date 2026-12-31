@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T13:40+00:00",
+ "generated_at": "2026-12-31T22:57+00:00",
  "postings": [
   {
    "link": "https://mastercard.wd1.myworkdayjobs.com/en-US/CorporateCareers/job/Milan-Italy/Associate-Consultant-Intern--Summer-2027---Milan--Italy_R-287715-1",
@@ -103894,6 +103894,40 @@
    "eligible": "no",
    "ineligible_reasons": [
     "posting not in English or Italian"
+   ],
+   "check": [
+    "degree"
+   ],
+   "score": 10
+  },
+  {
+   "link": "https://jobs.smartrecruiters.com/BoschGroup/744000169531709",
+   "queue_id": "c3ff96aae719ef8b",
+   "apply_url": "https://jobs.smartrecruiters.com/BoschGroup/744000169531709",
+   "company": "Bosch",
+   "role": "Werkstudent Assistenz der Teamleitung (w/m/div.)",
+   "location": "Walldorf, Germany",
+   "city": "Walldorf",
+   "country": "Germany",
+   "region": "europe",
+   "category": "big-tech",
+   "priority": "normal",
+   "source": "SmartRecruiters",
+   "posted_date": "2026-12-31",
+   "first_seen": "2026-12-31",
+   "last_seen": "2026-12-31",
+   "active": true,
+   "role_match": false,
+   "chem_bio": false,
+   "summer_program": false,
+   "summer_fit": "unknown",
+   "duration_months": "",
+   "start_hint": "",
+   "degree_req": "unknown",
+   "eligible": "no",
+   "ineligible_reasons": [
+    "posting not in English or Italian",
+    "requires German"
    ],
    "check": [
     "degree"
