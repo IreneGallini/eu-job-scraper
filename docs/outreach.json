@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T22:57+00:00",
+ "generated_at": "2027-01-01T04:37+00:00",
  "contacts": [
   {
    "id": "satispay-tech-recruiter-talent-acquisition",
@@ -119,7 +119,7 @@
      "role_match": false
     }
    ],
-   "open_postings_total": 144
+   "open_postings_total": 142
   },
   {
    "id": "accenture-campus-recruiting-italy",
@@ -213,8 +213,24 @@
    "careers_url": "https://jobs.apple.com/en-us/search?location=italy-ITAC",
    "notes": "",
    "priority": "normal",
-   "open_postings": [],
-   "open_postings_total": 0
+   "open_postings": [
+    {
+     "role": "Machine Learning Engineer Intern - Speech Synthesis and Audio Understanding",
+     "link": "https://www.adzuna.ch/details/6026051762",
+     "role_match": true
+    },
+    {
+     "role": "Internship - Machine Learning Research",
+     "link": "https://www.adzuna.fr/details/6026652696",
+     "role_match": true
+    },
+    {
+     "role": "Internship - Software Engineering - AI-Assisted Baseband Debugging Evaluation, WTE",
+     "link": "https://www.adzuna.de/details/6026712514",
+     "role_match": true
+    }
+   ],
+   "open_postings_total": 3
   },
   {
    "id": "meta-university-recruiter-emea",
