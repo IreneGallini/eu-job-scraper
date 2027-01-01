@@ -9,7 +9,7 @@
   "BearingPoint": 100,
   "Biogen": 0,
   "BlockTech": 15,
-  "Bosch": 3908,
+  "Bosch": 3907,
   "Buddyfit": 3,
   "Celonis": 238,
   "Databricks": 683,
@@ -26,6 +26,7 @@
   "Mistral AI": 293,
   "Moneyfarm": 12,
   "MongoDB": 426,
+  "Palantir": 315,
   "Perplexity": 155,
   "Prima Assicurazioni": 89,
   "Quantis": 10,
@@ -36,6 +37,6 @@
   "Scalapay": 8,
   "Shift Technology": 11,
   "Sia Partners": 517,
-  "SimplifyGitHubScraper": 1307,
-  "Stripe": 717
+  "SimplifyGitHubScraper": 1297,
+  "Stripe": 716
 }
