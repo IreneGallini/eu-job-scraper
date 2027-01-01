@@ -18,7 +18,7 @@
   "Devoteam": 1006,
   "Ekimetrics": 31,
   "Elastic": 293,
-  "ElevenLabs": 64,
+  "ElevenLabs": 63,
   "Eurofins": 2602,
   "Gemmo": 0,
   "ION Group": 106,
@@ -26,7 +26,6 @@
   "Mistral AI": 293,
   "Moneyfarm": 12,
   "MongoDB": 426,
-  "Palantir": 315,
   "Perplexity": 155,
   "Prima Assicurazioni": 89,
   "Quantis": 10,
@@ -37,6 +36,6 @@
   "Scalapay": 8,
   "Shift Technology": 11,
   "Sia Partners": 517,
-  "SimplifyGitHubScraper": 1313,
+  "SimplifyGitHubScraper": 1307,
   "Stripe": 717
 }
