@@ -5,7 +5,7 @@
   "Alan": 122,
   "Amazon": 165,
   "Artefact": 82,
-  "Assystem": 976,
+  "Assystem": 977,
   "BearingPoint": 100,
   "Biogen": 0,
   "BlockTech": 15,
@@ -14,7 +14,7 @@
   "Celonis": 238,
   "Databricks": 683,
   "Datadog": 373,
-  "Deliveroo": 180,
+  "Deliveroo": 179,
   "Devoteam": 1006,
   "Ekimetrics": 31,
   "Elastic": 293,
@@ -37,6 +37,6 @@
   "Scalapay": 8,
   "Shift Technology": 11,
   "Sia Partners": 517,
-  "SimplifyGitHubScraper": 1290,
+  "SimplifyGitHubScraper": 1285,
   "Stripe": 716
 }
